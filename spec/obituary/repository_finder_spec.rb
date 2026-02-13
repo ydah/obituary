@@ -13,7 +13,12 @@ RSpec.describe Obituary::RepositoryFinder do
   before do
     stub_request(:get, api_url).to_return(status: 200,
                                           body: {
-                                            source_code_uri: source_code, homepage_uri: homepage
+                                            source_code_uri: source_code,
+                                            homepage_uri: homepage,
+                                            bug_tracker_uri: nil,
+                                            changelog_uri: nil,
+                                            documentation_uri: nil,
+                                            wiki_uri: nil
                                           }.to_json)
   end
 
@@ -37,6 +42,17 @@ RSpec.describe Obituary::RepositoryFinder do
                                                   homepage_uri: 'https://github.com/home/repo' }.to_json)
 
     expect(finder.find('sample')).to eq('home/repo')
+  end
+
+  it 'falls back to changelog_uri when source and homepage are not GitHub URLs' do
+    stub_request(:get, api_url).to_return(status: 200,
+                                          body: {
+                                            source_code_uri: nil,
+                                            homepage_uri: 'https://example.com/project',
+                                            changelog_uri: 'https://github.com/vcr/vcr/blob/v6.4.0/CHANGELOG.md'
+                                          }.to_json)
+
+    expect(finder.find('sample')).to eq('vcr/vcr')
   end
 
   it 'returns nil for non GitHub URLs' do

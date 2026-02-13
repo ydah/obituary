@@ -8,6 +8,14 @@ module Obituary
   class RepositoryFinder
     RUBYGEMS_API = 'https://rubygems.org/api/v1/gems'
     GITHUB_REGEX = %r{github\.com[/:]([^/]+)/([^/.]+)}
+    REPOSITORY_URL_KEYS = %w[
+      source_code_uri
+      homepage_uri
+      bug_tracker_uri
+      changelog_uri
+      documentation_uri
+      wiki_uri
+    ].freeze
 
     def initialize(config: Obituary.configuration)
       @config = config
@@ -25,8 +33,7 @@ module Obituary
 
       data = fetch_rubygems(gem_name)
       if data
-        repo = parse_github_repo(data['source_code_uri']) ||
-               parse_github_repo(data['homepage_uri'])
+        repo = find_repo_from_rubygems_data(data)
         return @cache[gem_name] = repo
       end
 
@@ -63,6 +70,15 @@ module Obituary
         next unless gems_section
 
         return repo if gems_section.lines.any? { |line| line.strip.start_with?("#{gem_name} (") }
+      end
+
+      nil
+    end
+
+    def find_repo_from_rubygems_data(data)
+      REPOSITORY_URL_KEYS.each do |key|
+        repo = parse_github_repo(data[key])
+        return repo if repo
       end
 
       nil
