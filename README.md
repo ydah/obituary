@@ -1,4 +1,4 @@
-# Obituary
+# Obituary [![Gem Version](https://badge.fury.io/rb/obituary.svg)](https://badge.fury.io/rb/obituary) [![Ruby](https://github.com/ydah/obituary/actions/workflows/main.yml/badge.svg)](https://github.com/ydah/obituary/actions/workflows/main.yml)
 
 Obituary detects archived GitHub repositories for your RubyGem dependencies. It can be used as a CLI command in CI or as an RSpec matcher to keep dependency health visible.
 
