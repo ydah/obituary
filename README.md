@@ -1,39 +1,94 @@
 # Obituary
 
-TODO: Delete this and the text below, and describe your gem
-
-Welcome to your new gem! In this directory, you'll find the files you need to be able to package up your Ruby library into a gem. Put your Ruby code in the file `lib/obituary`. To experiment with that code, run `bin/console` for an interactive prompt.
+Obituary detects archived GitHub repositories for your RubyGem dependencies. It can be used as a CLI command in CI or as an RSpec matcher to keep dependency health visible.
 
 ## Installation
-
-TODO: Replace `UPDATE_WITH_YOUR_GEM_NAME_IMMEDIATELY_AFTER_RELEASE_TO_RUBYGEMS_ORG` with your gem name right after releasing it to RubyGems.org. Please do not do it earlier due to security reasons. Alternatively, replace this section with instructions to install your gem from git if you don't plan to release to RubyGems.org.
 
 Install the gem and add to the application's Gemfile by executing:
 
 ```bash
-bundle add UPDATE_WITH_YOUR_GEM_NAME_IMMEDIATELY_AFTER_RELEASE_TO_RUBYGEMS_ORG
+bundle add obituary
 ```
 
 If bundler is not being used to manage dependencies, install the gem by executing:
 
 ```bash
-gem install UPDATE_WITH_YOUR_GEM_NAME_IMMEDIATELY_AFTER_RELEASE_TO_RUBYGEMS_ORG
+gem install obituary
 ```
 
-## Usage
+## Setup
 
-TODO: Write usage instructions here
+Set your GitHub token in the environment so the GitHub API can be queried.
+
+```bash
+export GITHUB_TOKEN=your_token_here
+```
+
+## Configuration
+
+Obituary reads `.obituary.yml` from the project root by default.
+
+```yaml
+include_transitive: false
+github_token_env: "GITHUB_TOKEN"
+ignore:
+  - some_archived_but_ok_gem
+overrides:
+  some_gem: "https://github.com/owner/repo"
+```
+
+## Usage (CLI)
+
+```bash
+obituary check
+obituary check --include-transitive
+obituary check --format json
+```
+
+## Usage (RSpec)
+
+```ruby
+require "obituary/rspec"
+
+RSpec.describe "Dependency health" do
+  it "does not depend on archived gems" do
+    expect(:bundle).not_to have_archived_gems
+  end
+end
+```
+
+## CI Example
+
+```yaml
+name: Dependency Health Check
+on:
+  schedule:
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+
+jobs:
+  check-archived:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+      - run: gem install obituary
+      - run: obituary check
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+```
+
+## Limitations
+
+- Only GitHub repositories are supported.
+- Private repositories require a token with access.
 
 ## Development
 
-After checking out the repo, run `bin/setup` to install dependencies. Then, run `rake spec` to run the tests. You can also run `bin/console` for an interactive prompt that will allow you to experiment.
-
-To install this gem onto your local machine, run `bundle exec rake install`. To release a new version, update the version number in `version.rb`, and then run `bundle exec rake release`, which will create a git tag for the version, push git commits and the created tag, and push the `.gem` file to [rubygems.org](https://rubygems.org).
-
-## Contributing
-
-Bug reports and pull requests are welcome on GitHub at https://github.com/[USERNAME]/obituary.
+After checking out the repo, run `bin/setup` to install dependencies. Then, run `bundle exec rspec` to run the tests.
 
 ## License
 
-The gem is available as open source under the terms of the [MIT License](https://opensource.org/licenses/MIT).
+The gem is available as open source under the terms of the MIT License.
