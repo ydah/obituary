@@ -41,27 +41,27 @@ RSpec.describe 'obituary CLI' do
   end
 
   it 'outputs text and exits with 1 when archived gems exist' do
-    stdout, _stderr, status = capture_cli('check')
+    stdout, _stderr, status = capture_cli
 
     expect(stdout).to include('ARCHIVED')
     expect(status).to eq(1)
   end
 
   it 'outputs json when format is json' do
-    stdout, _stderr, status = capture_cli('check', '--format', 'json')
+    stdout, _stderr, status = capture_cli('--format', 'json')
 
     expect(stdout).to include('"archived"')
     expect(status).to eq(1)
   end
 
   it 'returns exit code 0 when --no-fail' do
-    _stdout, _stderr, status = capture_cli('check', '--no-fail')
+    _stdout, _stderr, status = capture_cli('--no-fail')
 
     expect(status).to eq(0)
   end
 
   it 'overrides include_transitive option' do
-    _stdout, _stderr, status = capture_cli('check', '--include-transitive')
+    _stdout, _stderr, status = capture_cli('--include-transitive')
     expect(status).to eq(1)
   end
 end

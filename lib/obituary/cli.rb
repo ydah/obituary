@@ -1,16 +1,49 @@
 # frozen_string_literal: true
 
 require 'json'
-require 'thor'
+require 'optparse'
 
 module Obituary
-  class CLI < Thor
-    desc 'check', 'Check gem dependencies for archived GitHub repositories'
-    option :include_transitive, type: :boolean, default: nil, desc: 'Include transitive dependencies'
-    option :config, type: :string, default: '.obituary.yml', desc: 'Path to config file'
-    option :format, type: :string, default: 'text', desc: 'Output format: text or json'
-    option :no_fail, type: :boolean, default: false, desc: 'Always return exit code 0'
-    def check
+  class CLI
+    DEFAULT_CONFIG = '.obituary.yml'
+
+    def self.start(argv)
+      new.start(argv)
+    end
+
+    def start(argv)
+      summary = run(argv)
+      exit(summary)
+    rescue SystemExit
+      raise
+    rescue StandardError => e
+      warn(e.message)
+      exit(2)
+    end
+
+    def run(argv)
+      options = {
+        include_transitive: nil,
+        config: DEFAULT_CONFIG,
+        format: 'text',
+        no_fail: false
+      }
+
+      parser = OptionParser.new do |opts|
+        opts.banner = 'Usage: obituary check [options]'
+        opts.on('--include-transitive', 'Include transitive dependencies') { options[:include_transitive] = true }
+        opts.on('--config PATH', 'Path to config file') { |value| options[:config] = value }
+        opts.on('--format FORMAT', 'Output format: text or json') { |value| options[:format] = value }
+        opts.on('--no-fail', 'Always return exit code 0') { options[:no_fail] = true }
+      end
+
+      args = argv.dup
+      if args.first == 'check'
+        args.shift
+      end
+
+      parser.parse!(args)
+
       config = Configuration.load(path: options[:config])
       config.include_transitive = options[:include_transitive] unless options[:include_transitive].nil?
 
@@ -18,11 +51,7 @@ module Obituary
 
       output(summary, options[:format])
 
-      exit_code = summary.passed? || options[:no_fail] ? 0 : 1
-      exit(exit_code)
-    rescue StandardError => e
-      warn(e.message)
-      exit(2)
+      summary.passed? || options[:no_fail] ? 0 : 1
     end
 
     private

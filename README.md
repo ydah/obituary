@@ -40,9 +40,9 @@ overrides:
 ## Usage (CLI)
 
 ```bash
-obituary check
-obituary check --include-transitive
-obituary check --format json
+bundle exec obituary
+bundle exec obituary --include-transitive
+bundle exec obituary --format json
 ```
 
 ## Usage (RSpec)
