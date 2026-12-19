@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference Guide | obituary</title>
+  <meta name="description" content="Obituary detects archived GitHub repositories for your RubyGem dependencies.">
+  <link rel="icon" href="../gem.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Project">
+    <a class="brand" href="../"><img src="../gem.svg" width="36" height="36" alt="">obituary</a>
+    <a href="https://github.com/ydah/obituary">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main class="manual">
+  <aside><details open><summary>On this page</summary>
+<a href="#setup">Setup</a>
+<a href="#configuration">Configuration</a>
+<a href="#usage-cli">Usage (CLI)</a>
+<a href="#usage-rspec">Usage (RSpec)</a>
+<a href="#ci-example">CI Example</a>
+<a href="#limitations">Limitations</a>
+</details></aside>
+  <article>
+    <h1>Reference Guide</h1>
+    <p>Examples and options from the <a href="https://github.com/ydah/obituary#readme">obituary README on main</a>. Check the <a href="https://rubygems.org/gems/obituary">published version</a> for release availability.</p>
+<h2 id="setup">Setup</h2>
+<p>Set your GitHub token in the environment so the GitHub API can be queried.</p>
+<pre><code class="language-bash">export GITHUB_TOKEN=your_token_here
+</code></pre>
+<h2 id="configuration">Configuration</h2>
+<p>Obituary reads <code>.obituary.yml</code> from the project root by default.</p>
+<pre><code class="language-yaml">include_transitive: false
+github_token_env: &quot;GITHUB_TOKEN&quot;
+ignore:
+  - some_archived_but_ok_gem
+overrides:
+  some_gem: &quot;https://github.com/owner/repo&quot;
+</code></pre>
+<h2 id="usage-cli">Usage (CLI)</h2>
+<pre><code class="language-bash">bundle exec obituary
+bundle exec obituary --include-transitive
+bundle exec obituary --format json
+</code></pre>
+<h2 id="usage-rspec">Usage (RSpec)</h2>
+<pre><code class="language-ruby">require &quot;obituary/rspec&quot;
+
+RSpec.describe &quot;Dependency health&quot; do
+  it &quot;does not depend on archived gems&quot; do
+    expect(:bundle).not_to have_archived_gems
+  end
+end
+</code></pre>
+<h2 id="ci-example">CI Example</h2>
+<pre><code class="language-yaml">name: Dependency Health Check
+on:
+  schedule:
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+
+jobs:
+  check-archived:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+      - run: gem install obituary
+      - run: obituary check
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+</code></pre>
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li>Only GitHub repositories are supported.</li>
+<li>Private repositories require a token with access.</li>
+</ul>
+  </article>
+</main>
+<footer>
+  <a href="https://rubygems.org/gems/obituary">RubyGems</a>
+  <a href="https://github.com/ydah/obituary#readme">README</a>
+  <a href="https://github.com/ydah/obituary/issues">Issues</a>
+</footer>
+</body>
+</html>

@@ -1,26 +1,17 @@
-<div align="center">
-
-# Obituary
+<h1 align="center">
+  <a href="https://ydah.github.io/obituary/"><img src="docs/gem.svg" width="80" alt=""></a><br>
+  obituary
+</h1>
 
 <p align="center">
   <a href="https://rubygems.org/gems/obituary"><img src="https://img.shields.io/gem/v/obituary?style=flat-square&amp;label=gem&amp;color=319e8c&amp;logo=rubygems&amp;logoColor=white" alt="RubyGems version"></a>
-  <a href="https://rubygems.org/gems/obituary"><img src="https://img.shields.io/gem/dt/obituary?style=flat-square&amp;label=downloads&amp;color=4d69af" alt="Total RubyGems downloads"></a>
   <a href="obituary.gemspec"><img src="https://img.shields.io/badge/Ruby-3.1%2B-cc342d?style=flat-square&amp;logo=ruby&amp;logoColor=white" alt="Ruby &gt;= 3.1.0"></a>
   <a href="https://github.com/ydah/obituary/actions/workflows/main.yml"><img src="https://img.shields.io/github/actions/workflow/status/ydah/obituary/main.yml?style=flat-square&amp;branch=main&amp;label=CI" alt="CI status"></a>
-  <a href="LICENSE.txt"><img src="https://img.shields.io/badge/license-MIT-356aa0?style=flat-square" alt="MIT license"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ydah/obituary/actions/workflows/codeql.yml"><img src="https://img.shields.io/github/actions/workflow/status/ydah/obituary/codeql.yml?style=flat-square&amp;branch=main&amp;label=CodeQL" alt="CodeQL status"></a>
-  <a href="https://github.com/ydah/obituary/actions/workflows/zizmor.yml"><img src="https://img.shields.io/github/actions/workflow/status/ydah/obituary/zizmor.yml?style=flat-square&amp;branch=main&amp;label=zizmor" alt="zizmor status"></a>
-  <a href="https://github.com/ydah/obituary/issues"><img src="https://img.shields.io/github/issues/ydah/obituary?style=flat-square&amp;label=issues" alt="Open issues"></a>
+  <a href="https://ydah.github.io/obituary/">Website</a> · <a href="https://ydah.github.io/obituary/reference/">Reference Guide</a> · <a href="#installation">Installation</a> · <a href="#configuration">Configuration</a>
 </p>
-
-<p align="center">
-  <a href="#installation">Installation</a> · <a href="#configuration">Configuration</a> · <a href="#development">Development</a> · <a href="#license">License</a>
-</p>
-
-</div>
 
 Obituary detects archived GitHub repositories for your RubyGem dependencies. It can be used as a CLI command in CI or as an RSpec matcher to keep dependency health visible.
 
